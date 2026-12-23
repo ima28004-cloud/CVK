@@ -813,6 +813,22 @@ section{padding-block:64px}
 .site-page:target{display:block}
 .site-page:has(:target){display:block}
 .site-page:is(:target,:has(:target)) ~ #page-index{display:none}
+.cookie-notice[hidden],
+body:has(#page-privacy:target,#page-privacy :target) .cookie-notice{display:none}
+.cookie-notice{
+  position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;
+  display:flex;align-items:center;gap:var(--s2);width:fit-content;
+  max-width:min(100% - 24px,580px);margin:0 12px 12px;padding:var(--s2);
+  background:var(--card);border:1px solid var(--line);border-top:2px solid var(--khaki);
+  box-shadow:0 6px 24px #0f150c80;font-size:15px;line-height:1.45
+}
+.cookie-notice h2{color:var(--ink);font:600 19px/1.2 var(--head);margin-bottom:6px}
+.cookie-notice p{color:var(--ink2);margin-bottom:5px}
+.cookie-notice a,.doc a{color:var(--khaki);text-decoration:underline;text-underline-offset:.2em}
+.cookie-notice .btn{flex:none;min-height:44px;height:auto;padding:10px 16px}
+.cookie-notice :focus-visible{outline:2px solid var(--khaki);outline-offset:3px}
+.doc h2{font-size:clamp(20px,2.4vw,27px);margin:24px 0 8px}
+@media(max-width:480px){.cookie-notice{flex-wrap:wrap;gap:10px}}
 </style>
 </head>
 <body>
@@ -1682,11 +1698,18 @@ section{padding-block:64px}
 <section class="doc">
 <div class="wrap narrow">
 <h1>Политика обработки персональных данных</h1>
-<p>Настоящая политика определяет порядок обработки персональных данных пользователей сайта Центра военных компетенций (далее — «Центр»), которые оставляют заявку через формы записи на сайте, в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
-<p>Отправляя форму на сайте, пользователь даёт согласие на обработку своих персональных данных (имени, номера телефона) в целях связи по вопросам записи на проекты и курсы Центра. Обработка включает сбор, хранение и использование данных исключительно для указанной цели.</p>
-<p>Данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством Российской Федерации. Данные хранятся не дольше срока, необходимого для целей обработки, и могут быть удалены по запросу пользователя.</p>
-<p>Пользователь вправе в любой момент отозвать согласие на обработку персональных данных, направив соответствующее обращение на адрес электронной почты, указанный ниже.</p>
-<p>По вопросам обработки персональных данных обращайтесь по адресу <a href="mailto:vuc@mirea.ru" style="color:var(--olive2)">vuc@mirea.ru</a>.</p>
+<p>Политика описывает, как Центр военных компетенций обрабатывает данные посетителей сайта и заявки на курсы и проекты в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+<h2>Оператор персональных данных</h2>
+<p>Федеральное государственное бюджетное образовательное учреждение высшего образования «МИРЭА — Российский технологический университет» (РТУ МИРЭА).</p>
+<p>Юридический адрес: 119454, г. Москва, проспект Вернадского, д. 78. <a href="https://www.mirea.ru/contacts/details/">Реквизиты РТУ МИРЭА</a>.</p>
+<h2>Настройки в браузере</h2>
+<p>После нажатия «Принять» сайт сохраняет отметку о просмотре уведомления в хранилище браузера (localStorage). Эта отметка не отправляется вместе с заявкой. Чтобы сбросить её, очистите данные сайта в настройках браузера.</p>
+<h2>Заявки и связь с Центром</h2>
+<p>Формы используются для записи на курсы и проекты и для связи по заявке. В зависимости от формы передаются имя, номер телефона, поле для Telegram или электронной почты, выбранное направление или программа, способ связи и, если вы их указали, имя и телефон человека, с которым хотите записаться.</p>
+<p>При отправке формы браузер передаёт эти сведения в Google Apps Script. Согласно описанию проекта, этот сервис принимает заявки для записи в Google Таблицы. Условия обработки сервисами Google описаны в <a href="https://policies.google.com/privacy?hl=ru">политике конфиденциальности Google</a>.</p>
+<p>По вопросам записи и расписания обращайтесь в Центр по адресу <a href="mailto:vuc@mirea.ru">vuc@mirea.ru</a>.</p>
+<h2>Ваши права и обращения</h2>
+<p>Вы можете запросить сведения об обработке ваших персональных данных, потребовать их уточнения, блокирования или удаления в предусмотренных законом случаях, а также отозвать согласие. Обращения можно направить на <a href="mailto:vuc@mirea.ru">vuc@mirea.ru</a> или по юридическому адресу оператора.</p>
 </div>
 </section>
 <footer><div class="wrap foot-simple">
@@ -2018,6 +2041,36 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
   });
 })();
 
+</script>
+<aside class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-notice-title" hidden>
+  <div>
+    <h2 id="cookie-notice-title">Файлы cookie</h2>
+    <p>На сайте действует политика конфиденциальности. Мы сохраняем ваш выбор в браузере.</p>
+    <a href="#page-privacy">Cookie и персональные данные</a>
+  </div>
+  <button class="btn" type="button" id="cookie-notice-accept">Принять</button>
+</aside>
+<script>
+(function () {
+  var key = 'cvk-cookie-notice-v1';
+  var notice = document.getElementById('cookie-notice');
+
+  try {
+    if (localStorage.getItem(key) === 'accepted') return;
+  } catch (error) {
+    // The notice remains usable if browser storage is blocked.
+  }
+
+  document.getElementById('cookie-notice-accept').addEventListener('click', function () {
+    try {
+      localStorage.setItem(key, 'accepted');
+    } catch (error) {
+      // Dismiss for this visit even if the choice cannot be saved.
+    }
+    notice.hidden = true;
+  });
+  notice.hidden = false;
+})();
 </script>
 </body>
 </html>
